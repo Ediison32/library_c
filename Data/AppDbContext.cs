@@ -10,10 +10,6 @@ public class AppDbContext :DbContext
     // Configuracion para traer la variable 
     public IConfiguration Configuration { get; }
     
-    public AppDbContext(IConfiguration configuration)
-    {
-        Configuration = configuration;
-    }
     public AppDbContext(DbContextOptions<AppDbContext> options)
         : base(options)
     {
