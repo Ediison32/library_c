@@ -1,6 +1,11 @@
 @* uso model para treer lo que tengo en la db  *@
 @model IEnumerable<library.Models.User> 
-<h1>Welcome auser </h1>
+
+@* *@
+@* //trer una variable  *@
+@{
+    var user = (User)ViewBag.UserToUpdate;
+}
 
 
 <h1>Hola produccion </h1>
@@ -17,7 +22,7 @@
             <th>Celular</th>
             <th>Email</th>
             <th>Tipo</th>
-            <th> <a  class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#addProductModal">Add</a> </th>
+            <th> <a  class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#addModal">Add</a> </th>
  
         </tr>
         </thead>
@@ -37,7 +42,8 @@
                 <td>@pro.Enum</td>
                 
                 <td>
-                    <a class="btn btn-warning" asp-action="" asp-controller="Products">Edit</a>
+                    <a  class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#editModal"   asp-action="Update" asp-controller="User" asp-route-id="@pro.Id">Edit</a>
+                  
                 </td>
                 <td>
                     <a class="btn btn-danger" onclick="return confirm('seguro que quieres Eliminar ?')" asp-action="Delete" asp-controller="User" asp-route-id="@pro.Id">Eliminar</a>
@@ -48,7 +54,7 @@
     </table>
 </div>
 
-<div class="modal" tabindex="-1"  id="addProductModal">
+<div class="modal" tabindex="-1"  id="addModal">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -88,6 +94,54 @@
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                         @* <a type="submit" class="btn btn-primary" asp-controller="Products" >Guardar</a> *@
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" tabindex="-1"  id="editModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                @* necesito poner el metodo que voy hacer en este caso pos *@
+                <form asp-action="Update" >
+                    <div>
+                        <label>Nombre</label>
+                        <input type="text" class="form-control" name="Name">
+                    </div>
+                    <div>
+                        <label>Cedula</label>
+                        <input type="text" class="form-control" name="Dni" >
+                    </div>
+
+                    <div>
+                        <label>Email</label>
+                        <input type="text" class="form-control" name="Email"  >
+                    </div>
+                    <div>
+                        <label>Edad</label>
+                        <input type="text" class="form-control" name="Age">
+                    </div>
+                    <div>
+                        <label>Genero</label>
+                        <input type="text" class="form-control" name="Gender">
+                    </div>
+                    <div>
+                        <label>PhoneNumber</label>
+                        <input type="text" class="form-control" name="PhoneNumber">
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+  
                         <button type="submit" class="btn btn-primary">Guardar</button>
                     </div>
                 </form>

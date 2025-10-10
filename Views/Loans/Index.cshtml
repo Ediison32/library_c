@@ -1,0 +1,114 @@
+@model IEnumerable<library.Models.LoansBook>
+<h2>Prestamos</h2>
+<div class="row">
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Usuario</th>
+            <th>Libro</th>
+            <th>Fecha de prestamo </th>
+            <th>Fecha de devolución</th>
+            <th>status</th>
+            <th>Acciones</th>
+            
+            
+            <th> <a  class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#addModal">Add</a> </th>
+ 
+        </tr>
+        </thead>
+        <tbody>
+        
+            @foreach (var pro in Model)
+            {
+                <tr>
+                    <td>@pro.Id</td>
+                    <td>@pro.user.Name</td>
+                    <td>@pro.book.title</td>
+                    <td>@pro.LoandDate</td>
+                    <td>@pro.ReturnDate</td>
+                    <td>@pro.Status</td>
+            
+            
+                    <td>
+                        <a  class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#editModal"   asp-action="Update" asp-controller="User" asp-route-id="@pro.Id">Edit</a>
+                        <a class="btn btn-danger" onclick="return confirm('seguro que quieres Eliminar ?')" asp-action="Delete" asp-controller="Book" asp-route-id="@pro.Id">Eliminar</a>
+            
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@* modal  *@
+<div class="modal" tabindex="-1"  id="addModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Modal title</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                @* necesito poner el metodo que voy hacer en este caso pos *@
+                <form asp-action="AddLoans" method="post">
+                    <div>
+                        <label>Usuario</label>
+                        @* <input type="text" class="form-control" name="title"> *@
+                        <select class="form-select" aria-label="-Seleccione_" name="UserId">
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Libro</label>
+                        <select class="form-select" aria-label="-Seleccione_" name="BookId">
+                            <option>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Fecha de prestamo</label>
+                        <input type="hidden" name="LoanDate" value="@DateTime.Now.ToString("MM/dd/yyyy")" />
+                        <span>@DateTime.Now.ToString("MM/dd/yyyy")</span>
+                    </div>
+                    <div>
+                        <label>Fecha de devolucion</label>
+                        <input
+                            type="date"
+                            id="start"
+                            name="ReturnDate"
+                            value="@DateTime.Now.ToString("MM/dd/yyyy")"
+                            min="@DateTime.Now.ToString("MM/dd/yyyy")"
+                            max="2050-12-31" />
+                    </div>
+                  
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        @* <a type="submit" class="btn btn-primary" asp-controller="Products" >Guardar</a> *@
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

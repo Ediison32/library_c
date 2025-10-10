@@ -1,0 +1,81 @@
+@model IEnumerable<library.Models.Book>
+
+
+<h1>Hello book </h1>
+
+<div class="row">
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Titulo</th>
+            <th>Autor</th>
+            <th>Copias</th>
+            <th>Codigo</th>
+            <th> <a  class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#addModal">Add</a> </th>
+ 
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var pro in Model)
+        {
+            <tr>
+                <td>@pro.Id</td>
+                <td>@pro.title</td>
+                <td>@pro.Author</td>
+                <td>@pro.Copies</td>
+                <td>@pro.Code</td>
+              
+                
+                <td>
+                    <a  class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#editModal"   asp-action="Update" asp-controller="User" asp-route-id="@pro.Id">Edit</a>
+                  
+                </td>
+                <td>
+                    <a class="btn btn-danger" onclick="return confirm('seguro que quieres Eliminar ?')" asp-action="Delete" asp-controller="Book" asp-route-id="@pro.Id">Eliminar</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal" tabindex="-1"  id="addModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Modal title</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                @* necesito poner el metodo que voy hacer en este caso pos *@
+                <form asp-action="AddBook" method="post">
+                    <div>
+                        <label>Title</label>
+                        <input type="text" class="form-control" name="title">
+                    </div>
+                    <div>
+                        <label>Autor</label>
+                        <input type="text" class="form-control" name="Author">
+                    </div>
+
+                    <div>
+                        <label>Copias</label>
+                        <input type="int" class="form-control" name="Copies">
+                    </div>
+                    <div>
+                        <label>Codigo</label>
+                        <input type="int" class="form-control" name="Code">
+                    </div>
+                   
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        @* <a type="submit" class="btn btn-primary" asp-controller="Products" >Guardar</a> *@
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,6 +1,7 @@
 using library.Data;
 using library.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace library.Controllers;
 
@@ -15,33 +16,50 @@ public class UserController : Controller
     
     // agregar un usuario
     [HttpPost]
-    public IActionResult AddUser(User User)
+    // para asincronismo agregamos async task<>
+    public async Task<IActionResult> AddUser(User User)
     {
+        
         // agregar nuevo usuario 
-        _context.users.Add(User);
-        _context.SaveChanges();
+        await _context.users.AddAsync(User);
+        await _context.SaveChangesAsync();
        
         return RedirectToAction("Index");
     }
     
+    
+    
     // traer los usuarios de la db 
-    public IActionResult Index()
+    public async Task<IActionResult> Index(int? ediUserId)
     {
-        var users = _context.users.ToList();
+        var users = await _context.users.ToListAsync();
         return View(users);
     }
     
     // eliminar usuario por id 
-    public IActionResult Delete(int id)
+    public async Task<IActionResult> Delete(int id)
     {
-        var user = _context.users.FirstOrDefault(u => u.Id == id);
+        var user = await _context.users.FirstOrDefaultAsync(u => u.Id == id);
         if (user != null)
         {
-            _context.users.Remove(user);
-            _context.SaveChanges();
+            _context.users.Remove(user);  // no necesita await porque es un metodo sincronico 
+            await _context.SaveChangesAsync();
         }
         return RedirectToAction("Index");
     }
     
     // actualizar 
+    public async Task<IActionResult> Update(int id)
+    {
+        var user = await _context.users.FirstOrDefaultAsync(u => u.Id == id);
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        ViewBag.UserToUpdate = user;
+        // ojo retornamos la vista  al modelo principal . --->7
+        // var users = await _context.Users.ToListAsync();
+        return View("Index");
+    }
 }
